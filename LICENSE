@@ -22,7 +22,7 @@ SOFTWARE.
 
 This license covers the code of the site shell: the HTML, the CSS, the
 templates and the scripts. It does not cover the text and the figures of
-Math 3.0 or the pages generated from them under site/, which are under the
+Physics 3.0 or the pages generated from them under site/, which are under the
 Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
 license (CC BY-NC-SA 4.0). The fonts in shell/fonts/ are under the SIL Open
 Font License 1.1 (the OFL-*.txt files in that folder). KaTeX, which the build

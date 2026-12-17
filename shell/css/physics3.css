@@ -657,7 +657,7 @@ details > summary:hover { color: var(--ink); border-color: var(--ink-3); }
 
 /* The home page is a shelf of books. Each book stands on a plank, with its
    cover, its code and level, its title, its state, and the links to read it
-   and to download it. The covers are drawn by mhb/cover.py of
+   and to download it. The covers are drawn by phb/cover.py of
    tamnd/physics3-agent from the data of each volume: the cloth of the shelf,
    a figure of its subject, and the type set here in HTML. The colours of
    each shelf come in /read/covers-<hash>.css (.shelf-A and so on). */
