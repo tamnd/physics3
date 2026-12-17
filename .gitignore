@@ -1,0 +1,7 @@
+public/
+site/
+.DS_Store
+__pycache__/
+shots/
+node_modules/
+.wrangler/
