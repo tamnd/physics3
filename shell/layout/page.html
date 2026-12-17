@@ -1,0 +1,57 @@
+<!doctype html>
+<!--
+  The template of a page of the reader. `phb site pages` (tamnd/physics3-agent)
+  fills each {{name}} field and writes the result under site/read/ (and
+  site/vi/read/ for Vietnamese). Pages under site/ are never edited by hand.
+  This file is not deployed.
+
+  Fields: lang, title, description, canonical, alternates (the hreflang
+  links), home, home_label, skip, breadcrumbs_label, breadcrumbs, languages
+  (the links to the other languages), dark, volume_code, volume_title, toc,
+  toc_label, body, pager, footer, byline, licence, edition, font (the
+  regular face to preload), page_class (vol-page on the page of a volume,
+  shelf-page on /read/, else empty).
+-->
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}: Physics 3.0</title>
+<meta name="description" content="{{description}}">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<script src="/js/theme.js"></script>
+<link rel="canonical" href="{{canonical}}">
+{{alternates}}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/{{font}}.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/katex/katex.css">
+<link rel="stylesheet" href="/css/physics3.css">
+<link rel="stylesheet" href="/css/read.css">
+</head>
+<body class="reading {{page_class}}">
+<a class="skip" href="#main">{{skip}}</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="wordmark" href="{{home}}" aria-label="{{home_label}}">Physics&#8202;<span>3.0</span></a>
+    <nav aria-label="{{breadcrumbs_label}}">{{breadcrumbs}}</nav>
+    {{languages}}
+    <button type="button" class="theme-switch" aria-pressed="false" hidden><span class="disc" aria-hidden="true"></span>{{dark}}</button>
+  </div>
+</header>
+<div class="wrap page">
+  <nav class="toc" aria-label="{{toc_label}}">{{toc}}</nav>
+  <main id="main" class="prose">
+{{body}}
+  </main>
+  {{pager}}
+</div>
+<footer class="colophon">
+  <div class="wrap colophon-in">
+    <p class="wordmark small">Physics&#8202;<span>3.0</span></p>
+    <p>{{footer}} {{byline}}</p>
+    <p class="fine">{{licence}}</p>
+  </div>
+</footer>
+</body>
+</html>
