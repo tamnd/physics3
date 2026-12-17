@@ -156,7 +156,7 @@ pre.lean code { background: none; padding: 0; }
 
 /* ------------------------------------------------------------ the end of a page */
 
-.mhbrefs p { padding-left: 1.5rem; text-indent: -1.5rem; font-size: 1rem; }
+.phbrefs p { padding-left: 1.5rem; text-indent: -1.5rem; font-size: 1rem; }
 .index { columns: 2 14rem; column-gap: 2rem; font-size: 1rem; }
 .index p { margin: 0 0 .3rem; break-inside: avoid; }
 .idxletter { font-weight: 700; display: block; margin-top: .6rem; }
