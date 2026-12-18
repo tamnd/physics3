@@ -17,7 +17,10 @@
 <link rel="preload" href="/fonts/libertinus-serif-vi-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/katex/katex.css">
 <link rel="stylesheet" href="/css/physics3.css">
-<script src="/js/figures.js" defer></script>
+<link rel="stylesheet" href="/figures/figures.css">
+<script src="/figures/figures.js" defer></script>
+<script src="/figures/orbit.js" defer></script>
+<script src="/figures/projectile.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Chuyển đến nội dung</a>
@@ -40,8 +43,8 @@
     <p class="lede">Physics 3.0 là một bộ sách mà bạn có thể theo từ những lực đẩy và lực kéo đầu tiên của một đứa trẻ đến những câu hỏi mà các nhà vật lý đang nghiên cứu. Mỗi ý bắt đầu từ một điều bạn nhìn thấy hoặc đo được. Mỗi định luật đi kèm phép suy ra, một thí nghiệm hoặc một bộ dữ liệu thật, và máy tính kiểm tra bằng Lean mỗi định luật và phép suy ra mà Lean phát biểu được.</p>
     <p class="facts"><span><span class="n">181</span> tập</span><span><span class="n">12</span> kệ sách</span><span><span class="n">6</span> bậc</span></p>
   </div>
-  <!-- Hình 1, orbit: drawn by orbit_svg in site/gen.py of tamnd/physics3-agent; moved by orbit in shell/js/figures.js -->
-  <figure class="fig fig-hero" data-figure="orbit" data-source="tamnd/physics3-agent site/gen.py orbit_svg; shell/js/figures.js orbit">
+  <!-- Hình 1, orbit: drawn by orbit_svg in site/gen.py of tamnd/physics3-agent; moved by site/figures/orbit/figure.js of tamnd/physics3-agent -->
+  <figure class="fig fig-hero" data-figure="orbit" data-source="tamnd/physics3-agent site/gen.py orbit_svg; site/figures/orbit">
     <div class="fig-art">
 <!-- gen:orbit-vi -->
 <svg class="fig-svg fig-orbit" viewBox="0 0 300 240" role="img" aria-labelledby="fig1vi-title fig1vi-desc">
@@ -67,7 +70,7 @@
 </svg>
 <!-- /gen:orbit-vi -->
     </div>
-    <div class="fig-controls" hidden><label for="orbit-k">Tốc độ ban đầu, <var>v</var>/<var>v</var><sub>c</sub></label><input id="orbit-k" type="range" min="50" max="150" step="5" value="120"></div>
+    <div class="fig-controls" hidden><label for="orbit-k">Tốc độ ban đầu, <var>v</var>/<var>v</var><sub>c</sub></label><input id="orbit-k" type="range" data-key="k100" min="50" max="150" step="5" value="120"></div>
 <!-- gen:orbit-readout-vi -->
 <p class="readout" aria-live="polite"><span class="ro-eq"><var>v</var>/<var>v</var><sub>c</sub> = <span class="ro-v">1,20</span></span> <span class="ro-eq"><var>e</var> = <span class="ro-v">0,44</span></span> <span class="ro-eq"><var>a</var> = <span class="ro-v">1,79</span> <var>r</var><sub>0</sub></span> <span class="ro-eq"><var>T</var> = <span class="ro-v">2,39</span> <var>T</var><sub>c</sub></span> <span class="ro-say">Một elip khép kín: hành tinh quay lại sau mỗi chu kỳ.</span></p>
 <!-- /gen:orbit-readout-vi -->
@@ -118,8 +121,8 @@
     </ol>
 
     <p class="prose">Trên web, một số hình chuyển động được. Hình 2 lấy từ M1, tập về cơ học. Hãy kéo thanh trượt và tìm hai góc cho cùng một tầm xa.</p>
-    <!-- Hình 2, projectile: drawn by projectile_svg in site/gen.py of tamnd/physics3-agent; moved by projectile in shell/js/figures.js -->
-    <figure class="fig fig-pj" data-figure="projectile" data-source="tamnd/physics3-agent site/gen.py projectile_svg; shell/js/figures.js projectile">
+    <!-- Hình 2, projectile: drawn by projectile_svg in site/gen.py of tamnd/physics3-agent; moved by site/figures/projectile/figure.js of tamnd/physics3-agent -->
+    <figure class="fig fig-pj" data-figure="projectile" data-source="tamnd/physics3-agent site/gen.py projectile_svg; site/figures/projectile">
       <div class="fig-art">
 <!-- gen:projectile-vi -->
 <svg class="fig-svg fig-proj" viewBox="0 0 300 200" role="img" aria-labelledby="fig2vi-title fig2vi-desc">
@@ -150,7 +153,7 @@
 </svg>
 <!-- /gen:projectile-vi -->
       </div>
-      <div class="fig-controls" hidden><label for="pj-a">Góc ném, <var>θ</var></label><input id="pj-a" type="range" min="5" max="85" step="5" value="30"></div>
+      <div class="fig-controls" hidden><label for="pj-a">Góc ném, <var>θ</var></label><input id="pj-a" type="range" data-key="deg" min="5" max="85" step="5" value="30"></div>
 <!-- gen:projectile-readout-vi -->
 <p class="readout" aria-live="polite"><span class="ro-eq"><var>θ</var> = <span class="ro-v">30</span>°</span> <span class="ro-eq"><var>R</var> = <span class="ro-v">35,3</span> m</span> <span class="ro-eq"><var>H</var> = <span class="ro-v">5,1</span> m</span> <span class="ro-eq"><var>t</var> = <span class="ro-v">2,04</span> s</span> <span class="ro-say">Góc 60° cho cùng tầm xa.</span></p>
 <!-- /gen:projectile-readout-vi -->

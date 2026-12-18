@@ -17,7 +17,10 @@
 <link rel="preload" href="/fonts/libertinus-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/katex/katex.css">
 <link rel="stylesheet" href="/css/physics3.css">
-<script src="/js/figures.js" defer></script>
+<link rel="stylesheet" href="/figures/figures.css">
+<script src="/figures/figures.js" defer></script>
+<script src="/figures/orbit.js" defer></script>
+<script src="/figures/projectile.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -40,8 +43,8 @@
     <p class="lede">Physics 3.0 is one handbook that you can follow from the first pushes and pulls of a child to the questions that physicists work on now. Each idea starts with something that you can see or measure. Each law comes with its derivation, an experiment or a real data set, and a computer checks in Lean each law and derivation that Lean can state.</p>
     <p class="facts"><span><span class="n">181</span> volumes</span><span><span class="n">12</span> shelves</span><span><span class="n">6</span> levels</span></p>
   </div>
-  <!-- Figure 1, orbit: drawn by orbit_svg in site/gen.py of tamnd/physics3-agent; moved by orbit in shell/js/figures.js -->
-  <figure class="fig fig-hero" data-figure="orbit" data-source="tamnd/physics3-agent site/gen.py orbit_svg; shell/js/figures.js orbit">
+  <!-- Figure 1, orbit: drawn by orbit_svg in site/gen.py of tamnd/physics3-agent; moved by site/figures/orbit/figure.js of tamnd/physics3-agent -->
+  <figure class="fig fig-hero" data-figure="orbit" data-source="tamnd/physics3-agent site/gen.py orbit_svg; site/figures/orbit">
     <div class="fig-art">
 <!-- gen:orbit -->
 <svg class="fig-svg fig-orbit" viewBox="0 0 300 240" role="img" aria-labelledby="fig1-title fig1-desc">
@@ -67,7 +70,7 @@
 </svg>
 <!-- /gen:orbit -->
     </div>
-    <div class="fig-controls" hidden><label for="orbit-k">Launch speed, <var>v</var>/<var>v</var><sub>c</sub></label><input id="orbit-k" type="range" min="50" max="150" step="5" value="120"></div>
+    <div class="fig-controls" hidden><label for="orbit-k">Launch speed, <var>v</var>/<var>v</var><sub>c</sub></label><input id="orbit-k" type="range" data-key="k100" min="50" max="150" step="5" value="120"></div>
 <!-- gen:orbit-readout -->
 <p class="readout" aria-live="polite"><span class="ro-eq"><var>v</var>/<var>v</var><sub>c</sub> = <span class="ro-v">1.20</span></span> <span class="ro-eq"><var>e</var> = <span class="ro-v">0.44</span></span> <span class="ro-eq"><var>a</var> = <span class="ro-v">1.79</span> <var>r</var><sub>0</sub></span> <span class="ro-eq"><var>T</var> = <span class="ro-v">2.39</span> <var>T</var><sub>c</sub></span> <span class="ro-say">A closed ellipse: the planet comes back each period.</span></p>
 <!-- /gen:orbit-readout -->
@@ -118,8 +121,8 @@
     </ol>
 
     <p class="prose">On the web, some figures move. Figure 2 comes from M1, the volume on mechanics. Move the slider and find the two angles that give the same range.</p>
-    <!-- Figure 2, projectile: drawn by projectile_svg in site/gen.py of tamnd/physics3-agent; moved by projectile in shell/js/figures.js -->
-    <figure class="fig fig-pj" data-figure="projectile" data-source="tamnd/physics3-agent site/gen.py projectile_svg; shell/js/figures.js projectile">
+    <!-- Figure 2, projectile: drawn by projectile_svg in site/gen.py of tamnd/physics3-agent; moved by site/figures/projectile/figure.js of tamnd/physics3-agent -->
+    <figure class="fig fig-pj" data-figure="projectile" data-source="tamnd/physics3-agent site/gen.py projectile_svg; site/figures/projectile">
       <div class="fig-art">
 <!-- gen:projectile -->
 <svg class="fig-svg fig-proj" viewBox="0 0 300 200" role="img" aria-labelledby="fig2-title fig2-desc">
@@ -150,7 +153,7 @@
 </svg>
 <!-- /gen:projectile -->
       </div>
-      <div class="fig-controls" hidden><label for="pj-a">Launch angle, <var>θ</var></label><input id="pj-a" type="range" min="5" max="85" step="5" value="30"></div>
+      <div class="fig-controls" hidden><label for="pj-a">Launch angle, <var>θ</var></label><input id="pj-a" type="range" data-key="deg" min="5" max="85" step="5" value="30"></div>
 <!-- gen:projectile-readout -->
 <p class="readout" aria-live="polite"><span class="ro-eq"><var>θ</var> = <span class="ro-v">30</span>°</span> <span class="ro-eq"><var>R</var> = <span class="ro-v">35.3</span> m</span> <span class="ro-eq"><var>H</var> = <span class="ro-v">5.1</span> m</span> <span class="ro-eq"><var>t</var> = <span class="ro-v">2.04</span> s</span> <span class="ro-say">The angle 60° gives the same range.</span></p>
 <!-- /gen:projectile-readout -->
