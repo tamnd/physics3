@@ -116,6 +116,32 @@
 .box > p:first-child { margin-bottom: .3rem; }
 .box.pitfall .box-title { color: var(--ink-2); }
 
+/* The physics blocks, in the rust accent of the site. A law is the main
+   claim of a section: a tinted panel with a rule. A model has the rule
+   alone, a derivation a thin grey rule, an estimate a dotted rule, and an
+   experiment of history a grey rule. A lab and a simulation are framed,
+   with a thick top edge; a safety box is a tinted panel inside its lab. A
+   misconception and a state of research are set in with a rule. Each
+   colour comes from the variables, so the dark theme follows. */
+.stmt.law, .stmt.model, .stmt.derivation, .stmt.estimate, .stmt.experiment { padding: .15rem 0 .15rem 1rem; border-left: 3px solid var(--accent); }
+.stmt.law { padding: .75rem 1rem; background: var(--accent-soft); border-radius: 0 4px 4px 0; }
+.stmt.law .head, .stmt.model .head, .stmt.estimate .head { color: var(--accent); }
+.stmt.derivation { border-left: 1px solid var(--rule); }
+.stmt.estimate { border-left: 2px dotted var(--accent); }
+.stmt.estimate .head { font-style: italic; }
+.stmt.experiment { border-left-color: var(--ink-3); }
+.box.lab, .box.simulation { padding: .8rem 1rem; border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 4px; }
+.box.simulation { border-top-color: var(--ink-3); }
+.box.lab > p:first-child .box-title, .box.simulation > p:first-child .box-title { font-style: normal; font-weight: 700; color: var(--ink); }
+.box.lab > p:first-child .box-title { color: var(--accent); }
+.boxmeta { font-size: .85em; color: var(--ink-3); font-variant-numeric: lining-nums; letter-spacing: .02em; }
+.box.safety { margin: 1rem 0; padding: .6rem 1rem; background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0; }
+.box.safety .box-title { font-style: normal; font-weight: 700; color: var(--accent); }
+.box.misconception { border-left: 3px solid var(--ink-3); }
+.box.misconception .box-title { font-style: normal; font-weight: 700; color: var(--ink-2); }
+.box.state { border-left: 3px double var(--accent); }
+.box.state .box-title { font-style: normal; font-weight: 700; color: var(--accent); }
+
 /* Algorithms: one line a row, the depth as an indent. */
 .algorithm { margin: -.4rem 0 1.5rem; font-variant-numeric: lining-nums; }
 .algline { padding-left: calc(2rem + var(--d, 0) * 1.4rem); text-indent: -2rem; }
