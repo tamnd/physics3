@@ -133,7 +133,7 @@
 .box.lab, .box.simulation { padding: .8rem 1rem; border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 4px; }
 .box.simulation { border-top-color: var(--ink-3); }
 .box.lab > p:first-child .box-title, .box.simulation > p:first-child .box-title { font-style: normal; font-weight: 700; color: var(--ink); }
-.box.lab .box-title { color: var(--accent); }
+.box.lab > p:first-child .box-title { color: var(--accent); }
 .boxmeta { font-size: .85em; color: var(--ink-3); font-variant-numeric: lining-nums; letter-spacing: .02em; }
 .box.safety { margin: 1rem 0; padding: .6rem 1rem; background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0; }
 .box.safety .box-title { font-style: normal; font-weight: 700; color: var(--accent); }
