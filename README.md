@@ -8,14 +8,14 @@ Physics 3.0 is a handbook of all of physics, from the first pushes and pulls to 
 
 | Path | Contents |
 | --- | --- |
-| `shell/` | The hand-written part of the site: `index.html` (the home page, a shelf of the books), `map/index.html` (the shelves, the levels and the reading paths), `about/index.html` (who the handbook is for, how a volume works, the author), `vi/` (the same pages in Vietnamese), `404.html`, `css/physics3.css`, `css/read.css` (the pages of the volumes), `js/theme.js` (the light and dark switch), `js/figures.js` (the two moving figures, the orbit and the projectile), the fonts, the favicon, `robots.txt`, `sitemap.xml` and `_headers`. |
+| `shell/` | The hand-written part of the site: `index.html` (the home page, a shelf of the books), `map/index.html` (the shelves, the levels and the reading paths), `about/index.html` (who the handbook is for, how a volume works, the author), `vi/` (the same pages in Vietnamese), `404.html`, `css/physics3.css`, `css/read.css` (the pages of the volumes), `js/theme.js` (the light and dark switch), the fonts, the favicon, `robots.txt`, `sitemap.xml` and `_headers`. |
 | `shell/layout/` | `page.html`, the template of the generated pages of the volumes. The build does not copy it to the site. |
 | `wrangler.jsonc` | The Worker `physics3`: the folder of static assets and the domain physics3.tamnd.com. |
 | `.github/workflows/check.yml` | Installs physics3-agent and runs the build with its checks. |
 
 This repository holds only the static sources. The tools that build, check and deploy the site are in [physics3-agent](https://github.com/tamnd/physics3-agent), in its `site/` folder, and run as `phb site`. They write two folders here that git ignores: `site/`, the generated pages of the volumes, and `public/`, the assembled site.
 
-The site has no framework and loads nothing from other sites. The CSS is one file. Two small scripts set the theme and move the figures; without JavaScript the page shows the static figures. Light is the default, and a switch in the header changes to dark and keeps the choice in the browser. The site uses one typeface, Libertinus Serif, which is also the typeface of the PDF books. It is under the SIL Open Font License and served from the site itself. Code uses the monospace font of the system. KaTeX typesets the formulas at build time, so the pages need no script to show a formula.
+The site has no framework and loads nothing from other sites. The CSS is one file. Small scripts set the theme and move the figures; without JavaScript the page shows the static figures. The moving figures come from physics3-agent (`site/figures/`): the build copies their scripts to `/figures/`, and the about page loads `figures.js`, `orbit.js` and `projectile.js`. Light is the default, and a switch in the header changes to dark and keeps the choice in the browser. The site uses one typeface, Libertinus Serif, which is also the typeface of the PDF books. It is under the SIL Open Font License and served from the site itself. Code uses the monospace font of the system. KaTeX typesets the formulas at build time, so the pages need no script to show a formula.
 
 ## Build and preview
 
