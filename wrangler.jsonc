@@ -1,22 +1,17 @@
-// The site is served as a Cloudflare Worker with static assets from public/.
-// The custom domain physics3.tamnd.com is attached by wrangler on deploy.
-// A URL that names a static file gets it with no Worker code. A page load (a navigation, Sec-Fetch-Mode: navigate)
-// of a URL with no file gets the nearest 404.html (shell/404.html, or shell/vi/404.html under /vi/) with the status
-// 404 and no Worker code, so it does not count against the 100,000 Worker requests a day of Workers Free. Other
-// requests with no file (for example of a bot that sends no Sec-Fetch-Mode) still go to the Worker, which gives them
-// the same 404 page. The Worker (public/_worker.js, from site/worker.js of tamnd/physics3-agent) runs first for the
-// paths of the reader with no dot (run_worker_first): it gives the pages that are in the pack of their chapter, and
-// gives each other path to the static files.
+// The site is static assets only, from public/, with no Worker code ("main"). The custom domain physics3.tamnd.com
+// is attached by wrangler on deploy. A URL that names a static file gets it, and each page of the reader is a static
+// index.html. A URL with no file gets the nearest 404.html (shell/404.html, or shell/vi/404.html under /vi/) with the
+// status 404. A request for a static asset does not count against the 100,000 Worker requests a day of Workers Free,
+// so no request of the site counts against it. On 2026-12-20 the Worker that gave the packed pages of the reader used
+// them up, and each page of the reader gave 429. Do not add "main" or "run_worker_first": phb (site/pack.py) stops a
+// deploy where a page load runs the Worker.
 {
   "name": "physics3",
-  "main": "public/_worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
-    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/read/*", "/*/read/*", "!/read/*.*", "!/*/read/*.*"]
+    "html_handling": "auto-trailing-slash"
   },
   "routes": [{ "pattern": "physics3.tamnd.com", "custom_domain": true }],
   "observability": { "enabled": false }
