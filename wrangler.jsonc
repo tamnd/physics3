@@ -1,8 +1,12 @@
 // The site is served as a Cloudflare Worker with static assets from public/.
 // The custom domain physics3.tamnd.com is attached by wrangler on deploy.
-// A URL that names a static file gets it with no Worker code. The Worker (public/_worker.js, from site/worker.js of
-// tamnd/physics3-agent) gets the other URLs: the pages of the reader that are in the pack of their chapter, and the 404.
-// not_found_handling stays "none": with "404-page", a page load with no file gets the 404 page, not the Worker.
+// A URL that names a static file gets it with no Worker code. A page load (a navigation, Sec-Fetch-Mode: navigate)
+// of a URL with no file gets the nearest 404.html (shell/404.html, or shell/vi/404.html under /vi/) with the status
+// 404 and no Worker code, so it does not count against the 100,000 Worker requests a day of Workers Free. Other
+// requests with no file (for example of a bot that sends no Sec-Fetch-Mode) still go to the Worker, which gives them
+// the same 404 page. The Worker (public/_worker.js, from site/worker.js of tamnd/physics3-agent) runs first for the
+// paths of the reader with no dot (run_worker_first): it gives the pages that are in the pack of their chapter, and
+// gives each other path to the static files.
 {
   "name": "physics3",
   "main": "public/_worker.js",
@@ -10,8 +14,9 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "not_found_handling": "none",
-    "html_handling": "auto-trailing-slash"
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/read/*", "/*/read/*", "!/read/*.*", "!/*/read/*.*"]
   },
   "routes": [{ "pattern": "physics3.tamnd.com", "custom_domain": true }],
   "observability": { "enabled": false }

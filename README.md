@@ -8,9 +8,9 @@ Physics 3.0 is a handbook of all of physics, from the first pushes and pulls to 
 
 | Path | Contents |
 | --- | --- |
-| `shell/` | The hand-written part of the site: `index.html` (the home page, a shelf of the books), `map/index.html` (the shelves, the levels and the reading paths), `about/index.html` (who the handbook is for, how a volume works, the author), `vi/` (the same pages in Vietnamese), `404.html`, `css/physics3.css`, `css/read.css` (the pages of the volumes), `js/theme.js` (the light and dark switch), the fonts, the favicon, `robots.txt`, `sitemap.xml` and `_headers`. |
+| `shell/` | The hand-written part of the site: `index.html` (the home page, a shelf of the books), `map/index.html` (the shelves, the levels and the reading paths), `about/index.html` (who the handbook is for, how a volume works, the author), `vi/` (the same pages in Vietnamese), `404.html` and `vi/404.html` (the page for a URL with no file), `css/physics3.css`, `css/read.css` (the pages of the volumes), `js/theme.js` (the light and dark switch), the fonts, the favicon, `robots.txt`, `sitemap.xml` and `_headers`. |
 | `shell/layout/` | `page.html`, the template of the generated pages of the volumes. The build does not copy it to the site. |
-| `wrangler.jsonc` | The Worker `physics3`: the folder of static assets and the domain physics3.tamnd.com. |
+| `wrangler.jsonc` | The Worker `physics3`: the folder of static assets, the 404 page, the paths of the reader that go to the Worker first, and the domain physics3.tamnd.com. |
 | `.github/workflows/check.yml` | Installs physics3-agent and runs the build with its checks. |
 
 This repository holds only the static sources. The tools that build, check and deploy the site are in [physics3-agent](https://github.com/tamnd/physics3-agent), in its `site/` folder, and run as `phb site`. They write two folders here that git ignores: `site/`, the generated pages of the volumes, and `public/`, the assembled site.
@@ -46,6 +46,8 @@ The home page is a shelf of the books that have written chapters. The build fill
 ## Deploy
 
 The site is served at https://physics3.tamnd.com by the Cloudflare Worker `physics3`, which serves the files of `public/` as static assets. The settings, with the custom domain, are in `wrangler.jsonc`.
+
+The pages of a chapter of the reader are in one file, the pack of the chapter, and the code of the Worker (`site/worker.js` of physics3-agent) gives each page from its pack. Only the paths of the reader with no dot (`/read/*` and `/*/read/*`) go to the Worker first (`run_worker_first`). A page load of a URL with no file gets the nearest `404.html` with the status 404 and runs no Worker code (`"not_found_handling": "404-page"`), so it does not count against the 100,000 Worker requests a day of Workers Free. Other requests with no file, as from a bot that sends no `Sec-Fetch-Mode` header, still go to the Worker, which gives them the same 404 page. The packs need physics3-agent with `run_worker_first` support in `site/pack.py`; an older one does not pack the pages with this `wrangler.jsonc`.
 
 ```sh
 phb site deploy
